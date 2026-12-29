@@ -24,7 +24,7 @@ jobs:
         include:
           - platform: "ubuntu-22.04"
             args: "--bundles deb"
-          - platform: "macos-latest"
+          - platform: "macos-26-intel"
             args: "--target universal-apple-darwin"
 
     runs-on: ${{ matrix.platform }}
@@ -46,7 +46,7 @@ jobs:
       - name: Install Rust stable
         uses: dtolnay/rust-toolchain@stable
         with:
-          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+          targets: ${{ startsWith(matrix.platform, 'macos') && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
 
       - name: Install Linux dependencies
         if: matrix.platform == 'ubuntu-22.04' || matrix.platform == 'ubuntu-22.04-arm'
@@ -75,14 +75,14 @@ jobs:
         run: bunx rimraf src-tauri/target/release/bundle
 
       - name: Clean old bundles
-        if: matrix.platform == 'macos-latest'
+        if: startsWith(matrix.platform, 'macos')
         run: |
           bunx rimraf src-tauri/target/aarch64-apple-darwin/release/bundle
           bunx rimraf src-tauri/target/x86_64-apple-darwin/release/bundle
           bunx rimraf src-tauri/target/universal-apple-darwin/release/bundle
 
       - name: Export Apple signing secrets (release only)
-        if: matrix.platform == 'macos-latest' && env.HAVE_SIGNING_SECRETS == 'true' && github.event_name == 'release'
+        if: startsWith(matrix.platform, 'macos') && env.HAVE_SIGNING_SECRETS == 'true' && github.event_name == 'release'
         run: |
           echo "APPLE_CERTIFICATE=${{ secrets.DEV_ID_P12_BASE64 }}" >> $GITHUB_ENV
           echo "APPLE_CERTIFICATE_PASSWORD=${{ secrets.DEV_ID_P12_PASSWORD }}" >> $GITHUB_ENV
@@ -124,7 +124,7 @@ jobs:
           gh release upload team-selection-build-logs "$NAME" --repo "$GITHUB_REPOSITORY" --clobber
 
       - name: Notarize & Staple DMG (release only)
-        if: matrix.platform == 'macos-latest' && env.HAVE_NOTARIZE_SECRETS == 'true' && github.event_name == 'release'
+        if: startsWith(matrix.platform, 'macos') && env.HAVE_NOTARIZE_SECRETS == 'true' && github.event_name == 'release'
         run: |
           DMG_PATH=$(find src-tauri/target -name "*.dmg" -print -quit)
           if [ -z "$DMG_PATH" ]; then
@@ -141,13 +141,13 @@ jobs:
 
       - name: Upload macOS DMG
         uses: actions/upload-artifact@v7
-        if: matrix.platform == 'macos-latest'
+        if: startsWith(matrix.platform, 'macos')
         with:
           name: macos-dmg-universal
           path: ${{ github.workspace }}/src-tauri/target/**/release/bundle/**/*.dmg
 
       - name: Publish macOS build to release (team selection test build)
-        if: matrix.platform == 'macos-latest' && github.ref == 'refs/heads/team-selection'
+        if: startsWith(matrix.platform, 'macos') && github.ref == 'refs/heads/team-selection'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
