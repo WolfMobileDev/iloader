@@ -102,16 +102,38 @@ jobs:
           echo "APPLE_TEAM_ID=${{ secrets.NOTARIZE_TEAM_ID }}" >> $GITHUB_ENV
 
       - name: Build
-        uses: tauri-apps/tauri-action@v0
+        shell: bash
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
-        with:
-          args: ${{ matrix.args }} ${{ github.event_name != 'release' && ' --config src-tauri/ci.conf.json' || '' }}
-          includeUpdaterJson: ${{ github.event_name == 'release' }}
-          releaseId: ${{ github.event_name == 'release' && github.event.release.id || '' }}
-          assetNamePattern: "[name]-[platform]-[arch][ext]"
+        run: |
+          set -o pipefail
+          EXTRA=""
+          if [ "${{ github.event_name }}" != "release" ]; then
+            EXTRA="--config src-tauri/ci.conf.json"
+          fi
+          bun run tauri build ${{ matrix.args }} $EXTRA 2>&1 | tee build.log
+
+      - name: Publish failure log (team selection test build)
+        if: failure() && github.ref == 'refs/heads/team-selection'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          if [ ! -f build.log ]; then
+            echo "build.log not found"
+            exit 0
+          fi
+          NAME="build-$(echo '${{ matrix.platform }}-${{ matrix.args }}' | tr -cs 'A-Za-z0-9.' '-' ).log"
+          cp build.log "$NAME"
+          echo "Uploading $NAME"
+          gh release view team-selection-build-logs --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create team-selection-build-logs --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title "iLoader Team build logs" \
+              --notes "Build logs for the team-selection test build." \
+              --prerelease
+          gh release upload team-selection-build-logs "$NAME" --repo "$GITHUB_REPOSITORY" --clobber
 
       - name: Notarize & Staple DMG (release only)
         if: matrix.platform == 'macos-latest' && env.HAVE_NOTARIZE_SECRETS == 'true' && github.event_name == 'release'
