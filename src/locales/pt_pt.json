@@ -80,7 +80,14 @@
     "hide_certificate_list": "Ocultar lista de certificados",
     "choose_what_to_revoke": "Escolha o que pretende revogar",
     "continue": "Continuar",
-    "no_keyring_available": "Não é possível guardar as credenciais neste dispositivo."
+    "no_keyring_available": "Não é possível guardar as credenciais neste dispositivo.",
+    "developer_team": "Developer Team",
+    "team_selection_title": "Choose a Developer Team",
+    "team_selection_prompt": "This account belongs to multiple developer teams. Choose the team to use for signing.",
+    "unnamed_team": "Unnamed Team",
+    "team_id": "Team ID",
+    "team_type": "Type",
+    "team_status": "Status"
   },
   "device": {
     "title": "iDevice",
@@ -246,8 +253,12 @@
         "Certifique-se de que o seu dispositivo está corretamente ligado ao computador.",
         "Desligue e volte a ligar o dispositivo. Se o problema persistir, experimente outra porta USB e outro cabo."
       ],
-      "not_logged_in": ["Inicie sessão com o seu ID Apple primeiro."],
-      "no_device_selected": ["Selecione um dispositivo antes de continuar."],
+      "not_logged_in": [
+        "Inicie sessão com o seu ID Apple primeiro."
+      ],
+      "no_device_selected": [
+        "Selecione um dispositivo antes de continuar."
+      ],
       "anisette": [
         "Certifique-se de que o seu computador está ligado à Internet.",
         "Altere o seu servidor Anisette. Experimente vários servidores diferentes.",

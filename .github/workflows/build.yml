@@ -136,6 +136,22 @@ jobs:
           name: macos-dmg-universal
           path: ${{ github.workspace }}/src-tauri/target/**/release/bundle/**/*.dmg
 
+      - name: Publish macOS build to release (team selection test build)
+        if: matrix.platform == 'macos-latest' && github.ref == 'refs/heads/team-selection'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          DMG_PATH=$(find src-tauri/target -name "*.dmg" -print -quit)
+          echo "DMG: $DMG_PATH"
+          cp "$DMG_PATH" iLoader-Team-macos-universal.dmg
+          gh release view team-selection-build --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create team-selection-build --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title "iLoader Team (team selection build)" \
+              --notes "Unofficial test build: iLoader 2.4.8 + PR #568 developer team selection UI. Unsigned." \
+              --prerelease
+          gh release upload team-selection-build iLoader-Team-macos-universal.dmg --repo "$GITHUB_REPOSITORY" --clobber
+
       - name: Upload Linux DEB
         uses: actions/upload-artifact@v7
         if: matrix.platform == 'ubuntu-22.04' && matrix.args == '--bundles deb'

@@ -79,7 +79,14 @@
     "hide_certificate_list": "اخفاء قائمة الشهادات",
     "choose_what_to_revoke": "اختر الشهادة التي تريد حذفها",
     "continue": "استمر",
-    "no_keyring_available": "فشل حفظ البيانات على هذا الجهاز"
+    "no_keyring_available": "فشل حفظ البيانات على هذا الجهاز",
+    "developer_team": "Developer Team",
+    "team_selection_title": "Choose a Developer Team",
+    "team_selection_prompt": "This account belongs to multiple developer teams. Choose the team to use for signing.",
+    "unnamed_team": "Unnamed Team",
+    "team_id": "Team ID",
+    "team_type": "Type",
+    "team_status": "Status"
   },
   "device": {
     "title": "iDevice",
@@ -245,8 +252,12 @@
         "تأكد أن جهازك فعلاً متصل",
         "حاول إعادة توصيل جهازك مجدداً. اذا استمر الخطأ حاول استعمال منفذ آخر او وصلة مختلفة"
       ],
-      "not_logged_in": ["سجل دخول لمعرف آبل الخاص بك اولاً"],
-      "no_device_selected": ["قم باختيار جهاز اولاً عبر الضغط عليه"],
+      "not_logged_in": [
+        "سجل دخول لمعرف آبل الخاص بك اولاً"
+      ],
+      "no_device_selected": [
+        "قم باختيار جهاز اولاً عبر الضغط عليه"
+      ],
       "anisette": [
         "تأكد أن لديك اتصال انترنت فعال",
         "قم بتغيير سيرفير أنيسيت. حاول عدة سيرفيرات",
@@ -258,7 +269,9 @@
       "misc": [
         "حاول مجدداً. إعادة تشغيل التطبيق، حاسوبك وجهازك قد يفيد في بعض الحالات"
       ],
-      "admin": ["حاول إعادة تشغيل التطبيق كمسؤول"],
+      "admin": [
+        "حاول إعادة تشغيل التطبيق كمسؤول"
+      ],
       "filesystem": [
         "تأكد أن التطبيق يمتلك صلاحيات القراءة والكتابة على حاسوبك"
       ],

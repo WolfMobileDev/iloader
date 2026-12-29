@@ -78,7 +78,14 @@
     "max_certs_desc": "iLoader odvolá vaše stávající certifikáty a vygeneruje nový.",
     "hide_certificate_list": "Skrýt seznam certifikátů",
     "choose_what_to_revoke": "Vyberte, co chcete odvolat",
-    "continue": "Pokračovat"
+    "continue": "Pokračovat",
+    "developer_team": "Developer Team",
+    "team_selection_title": "Choose a Developer Team",
+    "team_selection_prompt": "This account belongs to multiple developer teams. Choose the team to use for signing.",
+    "unnamed_team": "Unnamed Team",
+    "team_id": "Team ID",
+    "team_type": "Type",
+    "team_status": "Status"
   },
   "device": {
     "title": "iZařízení",

@@ -79,7 +79,14 @@
     "hide_certificate_list": "Sembunyikan daftar sertifikat",
     "choose_what_to_revoke": "Pilih apa yang akan dicabut",
     "continue": "Lanjutkan",
-    "no_keyring_available": "Tidak dapat menyimpan kredensial di perangkat ini."
+    "no_keyring_available": "Tidak dapat menyimpan kredensial di perangkat ini.",
+    "developer_team": "Developer Team",
+    "team_selection_title": "Choose a Developer Team",
+    "team_selection_prompt": "This account belongs to multiple developer teams. Choose the team to use for signing.",
+    "unnamed_team": "Unnamed Team",
+    "team_id": "Team ID",
+    "team_type": "Type",
+    "team_status": "Status"
   },
   "device": {
     "title": "iDevice",
@@ -245,8 +252,12 @@
         "Pastikan perangkat Anda terhubung dengan benar ke komputer.",
         "Cabut dan sambungkan kembali perangkat. Jika masalah masih berlanjut, coba port USB dan kabel yang berbeda."
       ],
-      "not_logged_in": ["Masuk ke Apple ID Anda terlebih dahulu."],
-      "no_device_selected": ["Pilih perangkat sebelum melanjutkan."],
+      "not_logged_in": [
+        "Masuk ke Apple ID Anda terlebih dahulu."
+      ],
+      "no_device_selected": [
+        "Pilih perangkat sebelum melanjutkan."
+      ],
       "anisette": [
         "Pastikan komputer Anda terhubung ke internet.",
         "Ubah server anisette Anda. Coba beberapa server yang berbeda.",

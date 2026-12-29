@@ -78,7 +78,14 @@
     "max_certs_desc": "iloader widerruft deine vorhandenen Zertifikate und erstellt ein neues.",
     "hide_certificate_list": "Zertifikatliste ausblenden",
     "choose_what_to_revoke": "Auswählen, was widerrufen werden soll",
-    "continue": "Weiter"
+    "continue": "Weiter",
+    "developer_team": "Developer Team",
+    "team_selection_title": "Choose a Developer Team",
+    "team_selection_prompt": "This account belongs to multiple developer teams. Choose the team to use for signing.",
+    "unnamed_team": "Unnamed Team",
+    "team_id": "Team ID",
+    "team_type": "Type",
+    "team_status": "Status"
   },
   "device": {
     "title": "iDevice",

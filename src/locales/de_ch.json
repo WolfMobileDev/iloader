@@ -79,7 +79,14 @@
     "hide_certificate_list": "Zertifikatsliste usblände",
     "choose_what_to_revoke": "Wähl us, was widerrüefe werde söll",
     "continue": "Wiiter",
-    "no_keyring_available": "Aamäldedate chönd uf dem Grät nöd gspeicheret werde."
+    "no_keyring_available": "Aamäldedate chönd uf dem Grät nöd gspeicheret werde.",
+    "developer_team": "Developer Team",
+    "team_selection_title": "Choose a Developer Team",
+    "team_selection_prompt": "This account belongs to multiple developer teams. Choose the team to use for signing.",
+    "unnamed_team": "Unnamed Team",
+    "team_id": "Team ID",
+    "team_type": "Type",
+    "team_status": "Status"
   },
   "device": {
     "title": "iDevice",

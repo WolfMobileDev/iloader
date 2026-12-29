@@ -80,7 +80,14 @@
     "hide_certificate_list": "ซ่อนรายการใบรับรอง",
     "choose_what_to_revoke": "โปรดเลือกรายการที่คุณต้องการเพิกถอน",
     "continue": "ดำเนินการต่อ",
-    "no_keyring_available": "ไม่สามารถบันทึกข้อมูลประจำตัวบนอุปกรณ์นี้ได้"
+    "no_keyring_available": "ไม่สามารถบันทึกข้อมูลประจำตัวบนอุปกรณ์นี้ได้",
+    "developer_team": "Developer Team",
+    "team_selection_title": "Choose a Developer Team",
+    "team_selection_prompt": "This account belongs to multiple developer teams. Choose the team to use for signing.",
+    "unnamed_team": "Unnamed Team",
+    "team_id": "Team ID",
+    "team_type": "Type",
+    "team_status": "Status"
   },
   "device": {
     "title": "iDevice",
@@ -246,8 +253,12 @@
         "โปรดตรวจสอบให้แน่ใจว่าอุปกรณ์ของคุณเชื่อมต่อกับคอมพิวเตอร์อย่างถูกต้องแล้ว",
         "ถอดอุปกรณ์ออกแล้วเสียบใหม่ หากปัญหายังคงอยู่ ให้ลองเปลี่ยนไปใช้พอร์ต USB หรือสายอื่น"
       ],
-      "not_logged_in": ["โปรดลงชื่อเข้าใช้บัญชี Apple ของคุณก่อน"],
-      "no_device_selected": ["โปรดเลือกอุปกรณ์ก่อนดำเนินการต่อ"],
+      "not_logged_in": [
+        "โปรดลงชื่อเข้าใช้บัญชี Apple ของคุณก่อน"
+      ],
+      "no_device_selected": [
+        "โปรดเลือกอุปกรณ์ก่อนดำเนินการต่อ"
+      ],
       "anisette": [
         "โปรดตรวจสอบให้แน่ใจว่าคอมพิวเตอร์ของคุณเชื่อมต่อกับอินเทอร์เน็ตแล้ว",
         "เปลี่ยนเซิร์ฟเวอร์ Anisette ของคุณ โดยลองใช้เซิร์ฟเวอร์อื่นๆ",

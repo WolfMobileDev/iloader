@@ -79,7 +79,14 @@
     "hide_certificate_list": "Ukryj listę certyfikatów",
     "choose_what_to_revoke": "Wybierz, co unieważnić",
     "continue": "Kontynuuj",
-    "no_keyring_available": "Nie można zapisać danych logowania na tym urządzeniu."
+    "no_keyring_available": "Nie można zapisać danych logowania na tym urządzeniu.",
+    "developer_team": "Developer Team",
+    "team_selection_title": "Choose a Developer Team",
+    "team_selection_prompt": "This account belongs to multiple developer teams. Choose the team to use for signing.",
+    "unnamed_team": "Unnamed Team",
+    "team_id": "Team ID",
+    "team_type": "Type",
+    "team_status": "Status"
   },
   "device": {
     "title": "iDevice",
@@ -245,8 +252,12 @@
         "Upewnij się, że urządzenie jest poprawnie podłączone do komputera.",
         "Odłącz i podłącz urządzenie ponownie. Jeśli problem nadal występuje, spróbuj innego portu USB i kabla."
       ],
-      "not_logged_in": ["Najpierw zaloguj się do swojego Apple ID."],
-      "no_device_selected": ["Wybierz urządzenie przed kontynuowaniem."],
+      "not_logged_in": [
+        "Najpierw zaloguj się do swojego Apple ID."
+      ],
+      "no_device_selected": [
+        "Wybierz urządzenie przed kontynuowaniem."
+      ],
       "anisette": [
         "Upewnij się, że komputer jest połączony z internetem.",
         "Zmień serwer Anisette. Spróbuj kilku różnych serwerów.",

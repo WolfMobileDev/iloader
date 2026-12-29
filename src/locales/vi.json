@@ -80,7 +80,14 @@
     "hide_certificate_list": "Ẩn danh sách chứng chỉ",
     "choose_what_to_revoke": "Nên thu hồi cái nào?",
     "continue": "Tiếp tục",
-    "no_keyring_available": "Không thể lưu thông tin đăng nhập trên thiết bị này."
+    "no_keyring_available": "Không thể lưu thông tin đăng nhập trên thiết bị này.",
+    "developer_team": "Developer Team",
+    "team_selection_title": "Choose a Developer Team",
+    "team_selection_prompt": "This account belongs to multiple developer teams. Choose the team to use for signing.",
+    "unnamed_team": "Unnamed Team",
+    "team_id": "Team ID",
+    "team_type": "Type",
+    "team_status": "Status"
   },
   "device": {
     "title": "iDevice",
@@ -170,7 +177,7 @@
     "export_not_recommended": "Xuất (Không cần thiết)",
     "refresh_installed_apps": "Tải lại app đã cài",
     "place_all": "Đặt vào hết tất cả app"
-},
+  },
   "settings": {
     "anisette_server": "Máy chủ Anisette:",
     "custom_anisette_placeholder": "Máy chủ Anisette tùy chỉnh",
@@ -246,8 +253,12 @@
         "Đảm bảo thiết bị của bạn được kết nối đúng cách với máy tính.",
         "Rút cáp và kết nối lại thiết bị. Nếu sự cố vẫn tiếp diễn, hãy thử cổng USB và cáp khác."
       ],
-      "not_logged_in": ["Vui lòng đăng nhập vào ID Apple của bạn trước."],
-      "no_device_selected": ["Vui lòng chọn một thiết bị trước khi tiếp tục."],
+      "not_logged_in": [
+        "Vui lòng đăng nhập vào ID Apple của bạn trước."
+      ],
+      "no_device_selected": [
+        "Vui lòng chọn một thiết bị trước khi tiếp tục."
+      ],
       "anisette": [
         "Đảm bảo máy tính của bạn đã kết nối internet.",
         "Đổi sang máy chủ Anisette khác. Hãy thử một vài máy chủ khác nhau.",
