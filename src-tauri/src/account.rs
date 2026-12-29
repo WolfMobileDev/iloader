@@ -278,6 +278,8 @@ async fn login(
 
     debug!("Created developer session");
 
+    let team_selection_window = window.clone();
+
     let max_certs_callback: MaxCertsCallbackBox =
         Box::new(move |certs: Vec<DevelopmentCertificate>| {
             let window_clone = window.clone();
@@ -320,7 +322,7 @@ async fn login(
     *TEAM_SELECTION_WINDOW
         .lock()
         .map_err(|_| AppError::Misc("Failed to prepare team selection".into()))? =
-        Some(window.clone());
+        Some(team_selection_window);
     let team_result = sideloader.get_team().await;
     *TEAM_SELECTION_WINDOW
         .lock()
